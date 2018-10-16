@@ -54,7 +54,7 @@ Restart the MySQL service
 
 `service mysql-server restart`
 
-# Edit crontab and append the following line
+Edit crontab and append the following line
 
 `vi /etc/crontab`
 
@@ -62,10 +62,20 @@ Restart the MySQL service
 
 ### Configure PHP
 
+Enable PHP via rc.conf
+
 `sysrc php_fpm_enable=yes`
+
+Start PHP
+
 `service php-fpm start`
+
+Copy the default production config to php.ini and set the timezone appropriately
+
 `cp /usr/local/etc/php.ini-production /usr/local/etc/php.ini`
-`sed -i '' 's/;date.timezone =/date.timezone = "America\/New_York"/' /usr/local/etc/php.ini`
+
+`sed -i '' 's/;date.timezone =/date.timezone = "%My%\/%Timezone%/usr/local/etc/php.ini`
+
 `cp /usr/local/www/librenms/config.php.default /usr/local/www/librenms/config.php`
 `vi /usr/local/www/librenms/config.php`
     `# Use librenms.config.php`
