@@ -18,4 +18,4 @@ Start Plex
 
 `service plexmediaserver start`
 
-Browse to the IP of the jail and add libraries (<IP>:32400/web)
+Browse to the IP of the jail and add libraries (%IPAddress%:32400/web)
