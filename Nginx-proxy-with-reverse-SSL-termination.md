@@ -4,7 +4,7 @@
 # Update the jail
 pkg update -f
 pkg upgrade
-# Install the Nginx package
+### Install the Nginx package
 pkg install Nginx
 # Enable Nginx via rc.conf
 sysrc nginx_enable=yes
