@@ -12,24 +12,44 @@ Install the LibreNMS package
 
 `pkg install librenms`
 
-`# Configure MySQL`
+### Configure MySQL
+
+Install the MySQL package
+
 `pkg install mysql56-server-5.6.41`
+
+Enable MySQL via rc.conf
+
 `sysrc mysql_enable=yes`
+
+Start MySQL
+
 `service mysql-server start`
+
+Run the Secure Installation (fill out prompts appropriately)
+
 `mysql_secure_installation`
-    `#set root password:`
-    `#remove anonymous users`
-    `#dissallow root login remotely`
-    `#remove test database and access to it`
-    `#reload privilege tables`
+
+Log into MySQL via root
+
 `mysql -u root -p`
+
+Create the librenms database and configure the librenms user with privileges
+
     `CREATE DATABASE librenms CHARACTER SET utf8 COLLATE utf8_unicode_ci;`
+
     `CREATE USER 'librenms'@'localhost' IDENTIFIED BY '<password>';`
+
     `GRANT ALL PRIVILEGES ON librenms.* TO 'librenms'@'localhost';`
+
     `FLUSH PRIVILEGES;`
+
     `exit`
+
 `vi /var/db/mysql/my.cnf`
+
     `# Use librenms.my.cnf`
+
 `service mysql-server restart`
 `vi /etc/crontab`
     `PATH=/etc:/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin`
