@@ -1,7 +1,7 @@
 ### Resources:
 https://www.tecmint.com/install-lets-encrypt-ssl-for-nginx-on-freebsd/
 
-### Configuration
+## Configuration
 ### Update the jail
 pkg update -f
 pkg upgrade
