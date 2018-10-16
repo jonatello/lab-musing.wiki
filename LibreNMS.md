@@ -36,24 +36,32 @@ Log into MySQL via root
 
 Create the librenms database and configure the librenms user with privileges
 
-    `CREATE DATABASE librenms CHARACTER SET utf8 COLLATE utf8_unicode_ci;`
+`CREATE DATABASE librenms CHARACTER SET utf8 COLLATE utf8_unicode_ci;`
 
-    `CREATE USER 'librenms'@'localhost' IDENTIFIED BY '<password>';`
+`CREATE USER 'librenms'@'localhost' IDENTIFIED BY '<password>';`
 
-    `GRANT ALL PRIVILEGES ON librenms.* TO 'librenms'@'localhost';`
+`GRANT ALL PRIVILEGES ON librenms.* TO 'librenms'@'localhost';`
 
-    `FLUSH PRIVILEGES;`
+`FLUSH PRIVILEGES;`
 
-    `exit`
+`exit`
+
+Create my.cnf using "librenms.my.cnf"
 
 `vi /var/db/mysql/my.cnf`
 
-    `# Use librenms.my.cnf`
+Restart the MySQL service
 
 `service mysql-server restart`
+
+# Edit crontab and append the following line
+
 `vi /etc/crontab`
-    `PATH=/etc:/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin`
-`# Configure PHP`
+
+`PATH=/etc:/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin`
+
+### Configure PHP
+
 `sysrc php_fpm_enable=yes`
 `service php-fpm start`
 `cp /usr/local/etc/php.ini-production /usr/local/etc/php.ini`
