@@ -18,4 +18,6 @@ Start Plex
 
 `service plexmediaserver start`
 
-Browse to the IP of the jail and add libraries (%IPAddress%:32400/web)
+Mount all Movies, Music, Shows, etc to /media
+
+Browse to the IP of the jail and add the libraries from the mount points (%IPAddress%:32400/web)
