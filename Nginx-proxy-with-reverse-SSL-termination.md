@@ -8,8 +8,10 @@ Update the jail
 
 `pkg upgrade`
 
-### Install the Nginx package
-pkg install Nginx
+Install the Nginx package
+
+`pkg install Nginx`
+
 ### Enable Nginx via rc.conf
 sysrc nginx_enable=yes
 ### Generate RSA private key
