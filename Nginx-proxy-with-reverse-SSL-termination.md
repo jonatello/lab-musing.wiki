@@ -12,14 +12,21 @@ Install the Nginx package
 
 `pkg install Nginx`
 
-### Enable Nginx via rc.conf
-sysrc nginx_enable=yes
-### Generate RSA private key
-openssl genrsa -out server.key 4096
-### Generate signing request
-openssl req -new -key server.key -out server.csr
-### Fill out information appropriately
-### Sign CSR with RSA key with 10 year expiration
+Enable Nginx via rc.conf
+
+`sysrc nginx_enable=yes`
+
+Generate RSA private key
+
+`openssl genrsa -out server.key 4096`
+
+Generate signing request
+
+`openssl req -new -key server.key -out server.csr`
+
+Fill out information appropriately
+
+Sign CSR with RSA key with 10 year expiration
 openssl x509 -req -days 3650 -in server.csr -signkey server.key -out ssl-bundle.crt
 ### Change directories to Nginx and make subdirectories
 cd /usr/local/etc/nginx
