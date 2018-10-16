@@ -1,4 +1,4 @@
-### Configuration
+## Configuration
 
 Update the jail
 
