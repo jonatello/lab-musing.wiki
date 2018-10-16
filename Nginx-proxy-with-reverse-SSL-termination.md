@@ -4,7 +4,9 @@ https://www.tecmint.com/install-lets-encrypt-ssl-for-nginx-on-freebsd/
 ## Configuration
 ### Update the jail
 `pkg update -f`
+
 `pkg upgrade`
+
 ### Install the Nginx package
 pkg install Nginx
 ### Enable Nginx via rc.conf
