@@ -1,6 +1,17 @@
+I am still running into some issues with PHP or RRD where I get errors within the WebGUI. Not quite sure why.
+
+## Configuration
+
+Update all packages
+
 `pkg update`
+
 `pkg upgrade`
+
+Install the LibreNMS package
+
 `pkg install librenms`
+
 `# Configure MySQL`
 `pkg install mysql56-server-5.6.41`
 `sysrc mysql_enable=yes`
