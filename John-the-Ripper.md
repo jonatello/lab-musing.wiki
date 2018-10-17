@@ -59,7 +59,7 @@ One of the really handy things you can do with John the Ripper is create a new m
 
 Sometimes it can be useful to keep track of how man lines are in your lists
 
-wc -l mutatedwordlist.txt
+`wc -l mutatedwordlist.txt`
 
 ## Troubleshooting
 
