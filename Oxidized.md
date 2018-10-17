@@ -64,7 +64,7 @@ Create the site configuration, adding basic authentication and a location block 
 
 `vi /usr/local/etc/nginx/nginx.conf`
 
-Or use "oxidized.nginx.conf
+Or use "oxidized.nginx.conf"
 
 Create an .htpasswd file to contain users with access to the Oxidized site (replace %Password% appropriately)
 
