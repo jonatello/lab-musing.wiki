@@ -1,4 +1,4 @@
-I am still running into some issues with PHP or RRD where I get errors within the WebGUI. Not quite sure why.
+I am still running into some issues with PHP or RRD where I get errors within the WebGUI. Not quite sure why. I will continue to add notes to the Troubleshooting section. I also noticed due to some sort of Zlib version it was necessary to deploy this via iocage instead of Warden.
 
 ## Configuration
 
@@ -160,7 +160,17 @@ Not sure if these directory permissions are necessary. I actually copied these c
 
 `setfacl -R -m g::rwx /usr/local/www/librenms/rrd /usr/local/www/librenms/logs /usr/local/www/librenms/bootstrap/cache/ /usr/local/www/librenms/storage/`
 
+## Usage
+
+Add a new user called "jonatello" with password %Password% and example email
+
+`php adduser.php jonatello %Password% 10 jonatello@example.com`
+
 ## Troubleshooting
+
+Validate the configuration
+
+/usr/local/www/librenms/validate.php
 
 I've played with the following within config.php but it didn't seem to help. I think I need to fix something with the RRD paths but I'm not really sure.
 
