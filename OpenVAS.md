@@ -1,0 +1,74 @@
+OpenVAS is an open source Vulnerability Assessment Scanner. I'm actually still running into this. For some reason I specified that an iocage jail using 11.1 and VNET networking was necessary.
+
+## Configuration:
+
+Update the jail
+
+`pkg update && pkg upgrade`
+
+Install the OpenVAS package
+
+`pkg install openvas9`
+
+### Configure Redis
+
+Enable redis via rc.conf
+
+`sysrc redis_enable=yes`
+
+Configure redis to use a unixsocket /tmp/redis.sock with permissions 700
+
+`sed -i '' 's/# unixsocket \/tmp\/redis.sock/unixsocket \/tmp\/redis.sock/' /usr/local/etc/redis.conf`
+
+`sed -i '' 's/# unixsocketperm 700/unixsocketperm 700/' /usr/local/etc/redis.conf`
+
+Start Redis
+
+`service redis start`
+
+### Configure OpenVAS
+
+Run the OpenVAS Scanner daemon
+
+`openvassd`
+
+Sync the NVT, SCAP, and CERT databases
+
+`greenbone-nvt-sync`
+
+`greenbone-scapdata-sync`
+
+`greenbone-certdata-sync`
+
+Rebuild the OpenVAS Manager
+
+`openvasmd --rebuild --progress`
+
+Enable OpenVAS Scanner, OpenVAS Manager, and Greenbone Security Assistant Daemon via rc.conf
+
+`sysrc openvassd_enable=yes`
+
+`sysrc openvasmd_enable=yes`
+
+`sysrc gsad_enable=yes`
+
+Restart the OpenVAS Scanner, OpenVAS Manager, and Greenbone Security Assistant Daemon. This might not be necessary at all, but here's the services
+
+`service openvassd restart`
+
+`service openvasmd restart`
+
+`service gsad restart`
+
+`openvasmd --rebuild --progress`
+`pkg install texlive-texmf`
+
+### Usage
+
+Create a new user, in this case, jonatello
+
+`openvasmd --create-user=jonatello`
+
+`openvasmd --user=admin --new-password=%Password%`
+
+## Troubleshooting
