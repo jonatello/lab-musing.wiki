@@ -96,11 +96,11 @@ Copy the sample PHP to "wp-config.php"
 
 Update the wp-config.php file, replacing "DB_Name", "DB_USER", and "DB_PASSWORD" appropriately
 
-sed -i '' 's/database_name_here/example.com/g' ./wp-config.php
+`sed -i '' 's/database_name_here/example.com/g' ./wp-config.php`
 
-sed -i '' 's/username_here/%Username%/g' ./wp-config.php
+`sed -i '' 's/username_here/%Username%/g' ./wp-config.php`
 
-sed -i '' 's/password_here/%Password%/g' ./wp-config.php
+`sed -i '' 's/password_here/%Password%/g' ./wp-config.php`
 
 Change up one level from the now prepared Wordpress directory
 
