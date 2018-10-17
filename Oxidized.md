@@ -38,7 +38,7 @@ Create the Oxidized config file using "oxidized.config", update the email domain
 
 `vi ~/.config/oxidized/config`
 
-Create the router.db file containing the devices to be backed up as model mapping, username, password, etc as necessary
+Create the router.db file containing the devices to be backed up as well as model mapping, username, password, etc as necessary
 
 `vi ~/.config/oxidized/router.db`
 
@@ -50,7 +50,7 @@ Remove the original unencrypted router.db file
 
 `rm ~/.config/oxidized/router.db`
 
-Alternative to using a router file, you can also configure Oxidized to automatically pull devices via the LibreNMS API utilizing an Access Token generated within the LibreNMS dashboard. I would recommend that as it reduces the amount of steps when adding a new device into an environment.
+Alternatively to using a router file, you can also configure Oxidized to automatically pull devices via the LibreNMS API utilizing an Access Token generated within the LibreNMS dashboard. I would recommend that as it reduces the amount of steps when adding a new device into an environment.
 
 `exit`
 
@@ -60,16 +60,15 @@ Install the Nginx package
 
 `pkg install nginx`
 
-Create the site configuration
+Create the site configuration, adding basic authentication and a location block to proxy to port 8888 for Oxidized. Ideally it would be good to also add SSL termination.
 
 `vi /usr/local/etc/nginx/nginx.conf`
-        `#Add the following lines to the "server {" section`
-        `auth_basic "Restricted Access";`
-        `auth_basic_user_file /usr/local/etc/nginx/.htpasswd;`
 
-        `#Add the following lines to the "location / {" section`
-        `proxy_pass http://127.0.0.1:8888/;`
-`printf "oxidized:$(openssl passwd -crypt <PASSWORD>)\n" >> /usr/local/etc/nginx/.htpasswd`
+Or use "oxidized.nginx.conf
+
+Create an .htpasswd file to contain users with access to the Oxidized site (replace %Password% appropriately)
+
+`printf "oxidized:$(openssl passwd -crypt %Password%)\n" >> /usr/local/etc/nginx/.htpasswd`
 
 Enable Nginx and Oxidized via rc.conf
 
@@ -83,5 +82,8 @@ Start Nginx and Oxidized
 
 `service oxidized start`
 
+### Troubleshooting
 
-`#may need to correct permissions, ALWAYS RUN AS OXIDIZED!#`
+It's important to keep in mind that Oxidized will run what it deems the appropriate ruby script based on the detected model. Create model mapping as needed or even customize the ruby scripts here (assuming version 0.21):
+
+`/usr/local/lib/ruby/gems/2.4/gems/oxidized-0.21.0/lib/oxidized/model/`
