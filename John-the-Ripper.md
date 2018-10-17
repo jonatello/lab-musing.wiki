@@ -3,6 +3,7 @@ John the Ripper is a password cracker. You can read more about it here - http://
 ## Configuration
 
 Update the jail
+
 `pkg update`
 
 `pkg upgrade`
