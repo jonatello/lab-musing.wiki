@@ -96,7 +96,11 @@ Copy the sample PHP to "wp-config.php"
 
 Update the wp-config.php file, replacing "DB_Name", "DB_USER", and "DB_PASSWORD" appropriately
 
-`vi wp-config.php`
+sed -i '' 's/database_name_here/example.com/g' ./wp-config.php
+
+sed -i '' 's/username_here/%Username%/g' ./wp-config.php
+
+sed -i '' 's/password_here/%Password%/g' ./wp-config.php
 
 Change up one level from the now prepared Wordpress directory
 
@@ -132,11 +136,11 @@ Install the Varnish package
 
 `pkg install varnish5`
 
-Reconfigure Apache to listen on 8080
+Reconfigure Apache to listen on port 8080
 
 `sed -i '' 's/Listen 80/Listen 8080/g' /usr/local/etc/apache24/httpd.conf`
 
-Enable Varnish, configure it to listen on port 80 and proxy to 8080 and allocate 512MB of memory
+Enable Varnish, configure it to listen on port 80 and proxy to 8080 and allocate 512MB of memory all via rc.conf
 
 `sysrc varnishd_enable=YES`
 
