@@ -1,4 +1,4 @@
-Note that this does require Linux binary compatibility, so on your host set "enable_linux=yes" within rc.conf (if you're using FreeNAS, you would go under System > Tunables > Add Tunable, and add an entry with variable set to "linux_enable", value set to "yes", and type set to "rc.conf")
+Note that this does require Linux binary compatibility, so on your host set "enable_linux=yes" within "rc.conf". If you're using FreeNAS, you would go under System > Tunables > Add Tunable, and add an entry with variable set to "linux_enable", value set to "yes", and type set to "rc.conf".
 
 ## Configuration:
 
