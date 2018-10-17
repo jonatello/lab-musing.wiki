@@ -4,9 +4,7 @@ The following guide is for building a FreeBSD / Apache / MySQL / PHP Stack (FAMP
 
 Update the jail
 
-`pkg update -f`
-
-`pkg upgrade`
+`pkg update && pkg upgrade`
 
 Install the Apache package
 
