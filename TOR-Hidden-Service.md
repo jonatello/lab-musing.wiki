@@ -20,7 +20,7 @@ Now add the following to the torrc config to set the Hidden Service directory an
 
 `echo 'HiddenServicePort 80 127.0.0.1:80' >> /usr/local/etc/tor/torrc`
 
-`echo HiddenServicePort 443 127.0.0.1:443 >> /usr/local/etc/tor/torrc`
+`echo 'HiddenServicePort 443 127.0.0.1:443' >> /usr/local/etc/tor/torrc`
 
 Enable TOR via rc.conf
 
