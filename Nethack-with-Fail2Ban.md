@@ -14,11 +14,11 @@ Install the Nethack package
 
 ### Configure SSH
 
-Edit the SSH configuration
+Edit the SSH configuration to enable Password Authentication and bind to port 22
 
-sed -i '' 's/#PasswordAuthentication no/PasswordAuthentication yes/g' /etc/ssh/sshd_config
+`sed -i '' 's/#PasswordAuthentication no/PasswordAuthentication yes/g' /etc/ssh/sshd_config`
 
-sed -i '' 's/#Port 22/Port 22/g' /etc/ssh/sshd_config
+`sed -i '' 's/#Port 22/Port 22/g' /etc/ssh/sshd_config`
 
 Enable SSHD via rc.conf
 
