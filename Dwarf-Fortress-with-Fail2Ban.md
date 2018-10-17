@@ -72,7 +72,7 @@ Enable fail2ban via rc.conf
 
 `sysrc fail2ban_enable=yes`
 
-### Adding a User
+## Usage
 
 Add the new user
 
