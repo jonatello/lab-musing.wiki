@@ -66,7 +66,7 @@ Copy the default production config to php.ini and set the timezone appropriately
 
 `cp /usr/local/etc/php.ini-production /usr/local/etc/php.ini`
 
-`sed -i '' 's/;date.timezone =/date.timezone = "%My%\/%Timezone%/usr/local/etc/php.ini`
+`sed -i '' 's/;date.timezone =/date.timezone = "%My%\/%Timezone%/g' /usr/local/etc/php.ini`
 
 Copy the default LibreNMS config to config.php and configure appropriately
 
