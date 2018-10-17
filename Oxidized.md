@@ -1,6 +1,6 @@
 Oxidized is a awesome solution for automated network device backups via SSH. I won't go any deeper into describing the project as you can read about it further here - https://github.com/ytti/oxidized
 
-##Configuration:
+## Configuration:
 
 Update the jail
 
