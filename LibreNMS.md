@@ -170,17 +170,17 @@ Add a new user called "jonatello" with password %Password% and example email
 
 Validate the configuration
 
-/usr/local/www/librenms/validate.php
+`/usr/local/www/librenms/validate.php`
 
 I've played with the following within config.php but it didn't seem to help. I think I need to fix something with the RRD paths but I'm not really sure.
 
 `vi /usr/local/www/librenms/config.php`
 
-  `$config['installed_from_package'] = true;`
+`$config['installed_from_package'] = true;`
 
-  `$config['log_dir'] = '/var/log/librenms';`
+`$config['log_dir'] = '/var/log/librenms';`
 
-  `$config['rrd_dir'] = '/var/db/librenms/rrd';`
+`$config['rrd_dir'] = '/var/db/librenms/rrd';`
 
 I've tried running the daily.sh script, which requires the Git package to be additionally installed, but there were issues. I think it also would seem to go against the principle of striving for stability rather than features, but I might be wrong there.
 
