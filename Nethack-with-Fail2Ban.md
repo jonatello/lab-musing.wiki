@@ -1,3 +1,5 @@
+The idea here is to create a FreeBSD jail with Nethack installed. In order to secure it, Fail2Ban will also be configured specifically for SSH and ipfw rules to allow only port 22.
+
 ## Configuration:
 
 Update the jail
@@ -54,7 +56,7 @@ Enable the ipfw firewall with a specific rules file via rc.conf
 
 `sysrc firewall_enable=yes`
 
-`sysrc firewall_script=/usr/local/etc/ipfw.rules
+`sysrc firewall_script=/usr/local/etc/ipfw.rules`
 
 Enable fail2ban via rc.conf
 
