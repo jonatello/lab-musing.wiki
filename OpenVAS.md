@@ -40,10 +40,6 @@ Sync the NVT, SCAP, and CERT databases
 
 `greenbone-certdata-sync`
 
-Rebuild the OpenVAS Manager
-
-`openvasmd --rebuild --progress`
-
 Enable OpenVAS Scanner, OpenVAS Manager, and Greenbone Security Assistant Daemon via rc.conf
 
 `sysrc openvassd_enable=yes`
@@ -52,15 +48,10 @@ Enable OpenVAS Scanner, OpenVAS Manager, and Greenbone Security Assistant Daemon
 
 `sysrc gsad_enable=yes`
 
-Restart the OpenVAS Scanner, OpenVAS Manager, and Greenbone Security Assistant Daemon. This might not be necessary at all, but here's the services
+This is where I'm at right now. Currently the openvassd and gsad daemons are running but openvasmd is not...
 
-`service openvassd restart`
+I noted this down for some reason, I don't remember why.
 
-`service openvasmd restart`
-
-`service gsad restart`
-
-`openvasmd --rebuild --progress`
 `pkg install texlive-texmf`
 
 ### Usage
@@ -72,3 +63,15 @@ Create a new user, in this case, jonatello
 `openvasmd --user=admin --new-password=%Password%`
 
 ## Troubleshooting
+
+Rebuild the OpenVAS Manager
+
+`openvasmd --rebuild --progress`
+
+Restart the OpenVAS Scanner, OpenVAS Manager, and Greenbone Security Assistant Daemon
+
+`service openvassd restart`
+
+`service openvasmd restart`
+
+`service gsad restart`
