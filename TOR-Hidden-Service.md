@@ -16,7 +16,7 @@ Configure torrc by uncommenting "SOCKSPort 9050", uncommenting the "Log notice" 
 
 Now add the following to the torrc config to set the Hidden Service directory and listening ports of 80 and 443
 
-`echo 'HiddenServiceDir /var/db/tor/hidden_service/' >> /usr/local/etc/tor/torrc
+`echo 'HiddenServiceDir /var/db/tor/hidden_service/' >> /usr/local/etc/tor/torrc`
 
 `echo 'HiddenServicePort 80 127.0.0.1:80' >> /usr/local/etc/tor/torrc`
 
