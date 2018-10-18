@@ -1,4 +1,4 @@
-The Elastic Stack is generally composted of Elasticsearch, Logstash, and Kibana. This will cover those components (all version 6.2.4) as well as Filebeat, a module for forwarding logs and files to Elasticsearch.
+The Elastic Stack is generally composted of Elasticsearch, Logstash, and Kibana. This will all be for version 6.2.4 as of now.
 
 I did not originally create these logstash filters, they actually came from the pfSense forums - https://forum.pfsense.org/index.php?topic=120937.30
 
@@ -118,18 +118,16 @@ Start Nginx
 
 `service nginx start`
 
-
-
-`##still need to configure filebeat on elk`
-`##assuming that raspberry pi nodes will utilize filebeat...`
-`https://www.elastic.co/guide/en/beats/filebeat/current/filebeat-installation.html`
+`#Configure Filebeat ??`
+`curl -L -O https://download.elastic.co/beats/dashboards/beats-dashboards-1.1.0.zip`
+`unzip beats-dashboards-*.zip`
+`cd beats-dashboards-*`
+`sh ./load.sh`
+`cd /`
+`curl -O https://gist.githubusercontent.com/thisismitch/3429023e8438cc25b86c/raw/d8c479e2a1adcea8b1fe86570e42abab0f10f364/filebeat-index-template.json`
 
 `##then configure Wazuh`
 
-`### Configure pfSense for syslogs`
-`# Log into pfSense, Status > System Logs > Settings`
-         `# Enable 'Send log messages to remote syslog server`
-         `# Remote log servers: '192.168.2.12:5140'`
 `### Configure Filebeat on client (nginx jail)`
 `pkg install beats`
 `vi /usr/local/etc/filebeat.yml`
@@ -152,8 +150,21 @@ Start Nginx
         `document_type: apache-access`
 `echo 'filebeat_enable="YES"' >> /etc/rc.conf`
 `service filebeat start`
+### Configure devices to send their syslogs to the Elastic Stack
+
+Configure pfSense (replace IP address appropriately)
+
+*  Log into pfSense, Status > System Logs > Settings
+* Enable 'Send log messages to remote syslog server'
+* Remote log servers: '10.0.0.1:5140'
 
 ## Usage
+
+### Elasticsearch
+
+Upload a template from a json file to be used with an index (filebeat)
+
+`curl -XPUT 'http://localhost:9200/_template/filebeat?pretty' -d@filebeat-index-template.json`
 
 ### Kibana
 
@@ -164,34 +175,38 @@ Create index pattern
 * Configure a timestamp, "@timestamp" > Create
 
 ## Troubleshooting
-`# Verify all programs are listening`
+
+`##still need to configure filebeat on elk`
+`##assuming that raspberry pi nodes will utilize filebeat...`
+`https://www.elastic.co/guide/en/beats/filebeat/current/filebeat-installation.html`
+### Networking
+
+Verify all programs are listening: Elasticsearch (9200, 9300), Logstash (5140, 5044, 9600), Kibana (5601), and Nginx (80)
+
 `sockstat -4 -l`
-`# Use tcpdump to watch for traffic on port 5140 or IP`
+
+Use tcpdump to watch for traffic on port 5140 or IP, depending on what is being verified
+
 `tcpdump port 5140`
-`tcpdump host 192.168.2.1`
-`# Run Logstash in debug mode to troubleshoot easier`
+
+`tcpdump host 10.0.0.50`
+
+### Logstash
+
+Run Logstash in debug mode to troubleshoot easier
+
 `/usr/local/logstash/bin/logstash agent -f /usr/local/etc/logstash/logstash.conf --debug`
-`# Check Logstash configuration file`
+
+Validate the configuration file
+
 `/usr/local/logstash/bin/logstash --configtest -f /usr/local/etc/logstash/logstash.conf`
-`# Verify Elasticsearch health`
+
+### Elasticsearch
+
+Verify Elasticsearch health with cURL
+
 `curl -XGET "http://localhost:9200/_cat/indices"`
-`# Check an index (filebeat-) to verify activity`
+
+Get an index to verify details like activity and health (filebeat-*)
+
 `curl -XGET 'http://localhost:9200/filebeat-*/_search?pretty'`
-
-`###########################ORIGINAL BUILD NOTES########################`
-`#Download:`
-        `#Dashboard - http://secretwafflelabs.com/files/Firewall_External_Dash.json`
-        `#Visualizations Export - http://secretwafflelabs.com/files/Firewall_External_Visual.json`
-                `#Edit this file, replace pfSense LAN interface with appropriate (replace all em11 and em7 with lagg0`
-        `#Saved Searches Export - http://secretwafflelabs.com/files/export.json`
-`#kibana dashboard, Settings > Objects > Import`
-                `#Import previously 3 downloaded json files`
-
-`#Configure Filebeat ??`
-`curl -L -O https://download.elastic.co/beats/dashboards/beats-dashboards-1.1.0.zip`
-`unzip beats-dashboards-*.zip`
-`cd beats-dashboards-*`
-`sh ./load.sh`
-`cd /`
-`curl -O https://gist.githubusercontent.com/thisismitch/3429023e8438cc25b86c/raw/d8c479e2a1adcea8b1fe86570e42abab0f10f364/filebeat-index-template.json`
-`curl -XPUT 'http://localhost:9200/_template/filebeat?pretty' -d@filebeat-index-template.json`
