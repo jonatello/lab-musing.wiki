@@ -82,6 +82,32 @@ Start Kibana
 
 `service kibana start`
 
+### Configure Filebeat
+
+Use curl to download the dashboard
+
+`curl -L -O https://download.elastic.co/beats/dashboards/beats-dashboards-1.1.0.zip`
+
+Unzip the archive
+
+`unzip beats-dashboards-*.zip`
+
+Change directories and run the load.sh script
+
+`cd beats-dashboards-*`
+
+`sh ./load.sh`
+
+`cd ..`
+
+Download the Filebeat Elasticsearch index template
+
+`curl -O https://gist.githubusercontent.com/thisismitch/3429023e8438cc25b86c/raw/d8c479e2a1adcea8b1fe86570e42abab0f10f364/filebeat-index-template.json`
+
+Upload the template to the filebeat index via curl
+
+`curl -XPUT 'http://localhost:9200/_template/filebeat?pretty' -d@filebeat-index-template.json`
+
 ### Configure Nginx
 
 Install the Nginx package
@@ -118,47 +144,9 @@ Start Nginx
 
 `service nginx start`
 
-`#Configure Filebeat ??`
-`curl -L -O https://download.elastic.co/beats/dashboards/beats-dashboards-1.1.0.zip`
-`unzip beats-dashboards-*.zip`
-`cd beats-dashboards-*`
-`sh ./load.sh`
-`cd /`
-`curl -O https://gist.githubusercontent.com/thisismitch/3429023e8438cc25b86c/raw/d8c479e2a1adcea8b1fe86570e42abab0f10f364/filebeat-index-template.json`
-
-`##then configure Wazuh`
-
-`### Configure Filebeat on client (nginx jail)`
-`pkg install beats`
-`vi /usr/local/etc/filebeat.yml`
-        `#uncomment out hosts line and update:`
-        `hosts: ["192.168.2.12:5044"]`
-        `#Comment the "- /var/log/*.log" line and add the following`
-          `- /var/log/nginx/*.log`
-        `document_type: nginx-access`
-`echo 'filebeat_enable="YES"' >> /etc/rc.conf`
-`service filebeat start`
-`### Configure Filebeat on client (apache jail)`
-`pkg install beats`
-        `#or cd /usr/ports/sysutils/beats/ && make install clean`
-`vi /usr/local/etc/filebeat.yml`
-        `#uncomment out hosts line under Logstash output and update:`
-        `hosts: ["192.168.2.12:5044"]`
-        `#Comment the "- /var/log/*.log" line and add the following`
-          `- /var/log/httpd-access.log`
-          `- /var/log/httpd-error.log`
-        `document_type: apache-access`
-`echo 'filebeat_enable="YES"' >> /etc/rc.conf`
-`service filebeat start`
-### Configure devices to send their syslogs to the Elastic Stack
-
-Configure pfSense (replace IP address appropriately)
-
-*  Log into pfSense, Status > System Logs > Settings
-* Enable 'Send log messages to remote syslog server'
-* Remote log servers: '10.0.0.1:5140'
-
 ## Usage
+
+All endpoint devices will need to be configured in order to send their logs to the Elastic Stack. Most network devices have a syslog feature built in. Some endpoints can take advantage of Filebeat. There's a lot of other methods to get this done as well, mostly using Logstash plugins - https://www.elastic.co/guide/en/logstash/6.2/input-plugins.html.
 
 ### Elasticsearch
 
@@ -174,11 +162,54 @@ Create index pattern
 * Configure an index pattern, "logstash-*" > Next
 * Configure a timestamp, "@timestamp" > Create
 
+### Configure pfSense to send logs (replace IP address appropriately)
+
+*  Log into pfSense, Status > System Logs > Settings
+* Enable 'Send log messages to remote syslog server'
+* Remote log servers: '10.0.0.1:5140'
+
+### Configure Filebeat on client (nginx jail)
+
+Install Beats the package
+
+`pkg install beats`
+
+Configure with filebeat.yml, generally you will want to do the following
+
+* uncomment and set the hosts with an appropriate IP address and port within the Logstash output section
+`hosts: ["10.0.0.50:5044"]`
+* specify the log files by commenting the "- /var/log/*.log" line and adding the following
+`- /var/log/nginx/*.log`
+*specify the document type by adding the following
+`document_type: nginx-access`
+
+Enable Filebeat via rc.conf
+
+`sysrc filebeat_enable=yes`
+
+Start Filebeat
+
+`service filebeat start`
+
+### Configure Filebeat on client (apache jail)
+
+Install the Beats package
+
+`pkg install beats`
+
+        `#or cd /usr/ports/sysutils/beats/ && make install clean`
+`vi /usr/local/etc/filebeat.yml`
+        `#uncomment out hosts line under Logstash output and update:`
+        `hosts: ["192.168.2.12:5044"]`
+        `#Comment the "- /var/log/*.log" line and add the following`
+          `- /var/log/httpd-access.log`
+          `- /var/log/httpd-error.log`
+        `document_type: apache-access`
+`echo 'filebeat_enable="YES"' >> /etc/rc.conf`
+`service filebeat start`
+
 ## Troubleshooting
 
-`##still need to configure filebeat on elk`
-`##assuming that raspberry pi nodes will utilize filebeat...`
-`https://www.elastic.co/guide/en/beats/filebeat/current/filebeat-installation.html`
 ### Networking
 
 Verify all programs are listening: Elasticsearch (9200, 9300), Logstash (5140, 5044, 9600), Kibana (5601), and Nginx (80)
