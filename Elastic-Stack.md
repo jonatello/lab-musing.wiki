@@ -202,15 +202,28 @@ Install the Beats package
 
 `pkg install beats`
 
-        `#or cd /usr/ports/sysutils/beats/ && make install clean`
-`vi /usr/local/etc/filebeat.yml`
-        `#uncomment out hosts line under Logstash output and update:`
-        `hosts: ["192.168.2.12:5044"]`
-        `#Comment the "- /var/log/*.log" line and add the following`
-          `- /var/log/httpd-access.log`
-          `- /var/log/httpd-error.log`
-        `document_type: apache-access`
-`echo 'filebeat_enable="YES"' >> /etc/rc.conf`
+Configure with filebeat.yml, generally you will want to do the following
+
+* uncomment and set the hosts with an appropriate IP address and port within the Logstash output section
+
+`hosts: ["10.0.0.50:5044"]`
+
+* specify the log files by commenting the "- /var/log/*.log" line and adding the following
+
+`- /var/log/httpd-access.log`
+
+`- /var/log/httpd-error.log`
+
+* specify the document type by adding the following
+
+`document_type: apache-access`
+
+Enable Filebeat via rc.conf
+
+`sysrc filebeat_enable=yes`
+
+Start Filebeat
+
 `service filebeat start`
 
 ## Troubleshooting
