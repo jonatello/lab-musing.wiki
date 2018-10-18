@@ -20,7 +20,7 @@ Install the Elasticsearch package
 
 Enable Elasticsearch via rc.conf
 
-`sysrc elasticsearch_enable=yes
+`sysrc elasticsearch_enable=yes`
 
 Configure Elasticsearch to use network host address 0.0.0.0 and network port 9200 (this will be non-clustered) an Cross-Origin Resource Sharing
 
