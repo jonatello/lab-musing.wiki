@@ -177,10 +177,15 @@ Install Beats the package
 Configure with filebeat.yml, generally you will want to do the following
 
 * uncomment and set the hosts with an appropriate IP address and port within the Logstash output section
+
 `hosts: ["10.0.0.50:5044"]`
+
 * specify the log files by commenting the "- /var/log/*.log" line and adding the following
+
 `- /var/log/nginx/*.log`
-*specify the document type by adding the following
+
+* specify the document type by adding the following
+
 `document_type: nginx-access`
 
 Enable Filebeat via rc.conf
