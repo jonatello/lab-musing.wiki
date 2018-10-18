@@ -158,7 +158,7 @@ Upload a template from a json file to be used with an index (filebeat)
 
 Create index pattern
 
-* Log into Kibana (192.168.2.12)
+* Log into Kibana
 * Configure an index pattern, "logstash-*" > Next
 * Configure a timestamp, "@timestamp" > Create
 
