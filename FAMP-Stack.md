@@ -114,6 +114,10 @@ Change ownership to the Apache user recursively for the data directory
 
 `chmod -R 755 /usr/local/www/apache24/data/*`
 
+Remove the default Apache index
+
+`rm /usr/local/www/apache24/data/index.html`
+
 Configure the Apache config to load the rewrite_module and AllowOverride All within the "/usr/local/etc/apache24/data" Directory block. I suppose the awk command could be accomplished with sed if I used a start and end of the actual </Directory> block, but learning an awk method was fun. In this case, it is taking the first instance of "AllowOverride None" and replacing with "AllowOverride All" (there are 2 instances).
 
 `sed -i '' 's/#LoadModule rewrite_module libexec\/apache24\/mod_rewrite.so/LoadModule rewrite_module libexec\/apache24\/mod_rewrite.so/g' /usr/local/etc/apache24/httpd.conf`
