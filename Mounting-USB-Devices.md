@@ -6,7 +6,7 @@ You should be able to identify the device. In this example, we'll say "da0". We 
 
 `gpart show da0`
 
-From the output you should be able to see the device, formatting, and partitions (normally directly under the "da0" column. In this example the device is an external USB drive which is formatted with GPT and the partition we want to mount is number 2 which is showing "ms-basic-data". The partition can be further identified under /dev for the full name to use:
+From the output you should be able to see the device, formatting, and partitions (normally directly under the "da0" column). In this example the device is an external USB drive which is formatted with GPT and the partition we want to mount is number 2 which is showing "ms-basic-data". The partition can be further identified under /dev for the full name to use:
 
 `ls /dev/da0*`
 
