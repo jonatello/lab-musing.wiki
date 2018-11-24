@@ -25,3 +25,7 @@ Add the following to /etc/rc.conf:
 Restart devfs to load the new rules:
 
 `/etc/rc.d/devfs restart`
+
+Reboot for the drivers to load
+
+`shutdown -r now`
