@@ -10,7 +10,7 @@ For USB support follow the rest of these steps...
 
 Add  all users who will use Virtualbox to the vboxusers group (replace "testuser" appropriately):
 
-pw groupmod vboxusers -m testuser
+`pw groupmod vboxusers -m testuser`
 
 Add the following to /etc/devfs.rules:
 
