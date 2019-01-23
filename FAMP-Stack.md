@@ -166,7 +166,7 @@ Start Varnish
 
 Test Apache connectivity and get PHP information by creating an info.php page. First create the file
 
-`vi /usr/local/www/apache24/data/info.php`
+`touch /usr/local/www/apache24/data/info.php`
 
 Then add the PHP content
 
