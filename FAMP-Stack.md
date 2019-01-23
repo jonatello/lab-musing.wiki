@@ -62,7 +62,7 @@ Copy the default production config to php.ini and set the timezone appropriately
 
 `cp /usr/local/etc/php.ini-production /usr/local/etc/php.ini`
 
-`sed -i '' 's/;date.timezone =/date.timezone = "%My%\/%Timezone%/g' /usr/local/etc/php.ini`
+`sed -i '' 's/;date.timezone =/date.timezone = "%My%\/%Timezone%"/g' /usr/local/etc/php.ini`
 
 Create php.conf using "famp.php.conf"
 
