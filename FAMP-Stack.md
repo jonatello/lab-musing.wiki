@@ -130,9 +130,9 @@ Restart Apache so that the config changes will be picked up
 
 Create the .htaccess file within the Apache data directory using "apache.wordpress.htaccess", then change ownership of the file to Apache
 
-`vi usr/local/www/apache24/data/.htaccess`
+`vi /usr/local/www/apache24/data/.htaccess`
 
-`chown www:www .htaccess`
+`chown www:www /usr/local/www/apache24/data/.htaccess`
 
 ### Configure Varnish
 
