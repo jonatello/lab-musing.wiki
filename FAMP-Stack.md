@@ -100,6 +100,10 @@ Update the wp-config.php file, replacing "DB_Name", "DB_USER", and "DB_PASSWORD"
 
 `sed -i '' 's/password_here/%Password%/g' ./wp-config.php`
 
+If you'd like to remove the "^M" characters as well (DOS/Windows line endings), use vi to edit the config, then use the following command to remove every occurrence of the pattern (use CTRL + V for the "^" and CTRL + M for the "M")
+
+`:%s/^M//`
+
 Change up one level from the now prepared Wordpress directory
 
 `cd ..`
