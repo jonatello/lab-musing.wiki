@@ -130,7 +130,9 @@ Configure the Apache config to load the rewrite_module and AllowOverride All wit
 
 `sed -i '' 's/#LoadModule rewrite_module libexec\/apache24\/mod_rewrite.so/LoadModule rewrite_module libexec\/apache24\/mod_rewrite.so/g' /usr/local/etc/apache24/httpd.conf`
 
-`cat /usr/local/etc/apache24/httpd.conf | awk '/AllowOverride None/{if (M==""){sub("AllowOverride None","AllowOverride All");M=1}}{print}' > /usr/local/etc/apache24/httpd.conf`
+`cat /usr/local/etc/apache24/httpd.conf | awk '/AllowOverride None/{if (M==""){sub("AllowOverride None","AllowOverride All");M=1}}{print}' > /usr/local/etc/apache24/httpd.confnew`
+
+`cp /usr/local/etc/apache24/httpd.confnew /usr/local/etc/apache24/httpd.conf`
 
 Restart Apache so that the config changes will be picked up
 
