@@ -118,9 +118,9 @@ Copy the Wordpress directory recursively and without following symbolic links to
 
 Change ownership to the Apache user recursively for the data directory
 
-`chown -R www:www /usr/local/www/apache24/data/*`
+`chown -R www:www /usr/local/www/apache24/data/`
 
-`chmod -R 755 /usr/local/www/apache24/data/*`
+`chmod -R 755 /usr/local/www/apache24/data/`
 
 Remove the default Apache index
 
