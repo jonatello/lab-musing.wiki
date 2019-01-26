@@ -2,6 +2,8 @@ The following guide is for building a FreeBSD / Apache / MySQL / PHP Stack (FAMP
 
 ## Configuration:
 
+### Configure Apache
+
 Update the jail
 
 `pkg update && pkg upgrade`
@@ -13,6 +15,24 @@ Install the Apache package
 Enable Apache via rc.conf
 
 `sysrc apache24_enable=yes`
+
+Configure the Apache config to load the rewrite_module and AllowOverride All within the "/usr/local/etc/apache24/data" Directory block. I suppose the awk command could be accomplished with sed if I used a start and end of the actual </Directory> block, but learning an awk method was fun. In this case, it is taking the first instance of "AllowOverride None" and replacing with "AllowOverride All" (there are 2 instances).
+
+`cat /usr/local/etc/apache24/httpd.conf | awk '/AllowOverride None/{if (M==""){sub("AllowOverride None","AllowOverride All");M=1}}{print}' > /usr/local/etc/apache24/httpd.confnew`
+
+`cp /usr/local/etc/apache24/httpd.confnew /usr/local/etc/apache24/httpd.conf`
+
+`sed -i '' 's/#LoadModule rewrite_module libexec\/apache24\/mod_rewrite.so/LoadModule rewrite_module libexec\/apache24\/mod_rewrite.so/g' /usr/local/etc/apache24/httpd.conf`
+
+Configure directories for managing multiple sites without having to modify httpd.conf, then configure Apache to include configurations from the sites-enabled directory
+
+`mkdir /usr/local/etc/apache24/sites-available`
+
+`mkdir /usr/local/etc/apache24/sites-enabled`
+
+`echo "IncludeOptional etc/apache24/sites-enabled/*.conf" >> /usr/local/etc/apache24/httpd.conf` 
+
+Finish building out a good example.conf for a site. Save SSL for seperate wiki like nginx/lets encyrpt.
 
 Start Apache
 
@@ -129,18 +149,6 @@ Change ownership to the Apache user recursively for the data directory
 Remove the default Apache index
 
 `rm /usr/local/www/apache24/data/index.html`
-
-Configure the Apache config to load the rewrite_module and AllowOverride All within the "/usr/local/etc/apache24/data" Directory block. I suppose the awk command could be accomplished with sed if I used a start and end of the actual </Directory> block, but learning an awk method was fun. In this case, it is taking the first instance of "AllowOverride None" and replacing with "AllowOverride All" (there are 2 instances).
-
-`cat /usr/local/etc/apache24/httpd.conf | awk '/AllowOverride None/{if (M==""){sub("AllowOverride None","AllowOverride All");M=1}}{print}' > /usr/local/etc/apache24/httpd.confnew`
-
-`cp /usr/local/etc/apache24/httpd.confnew /usr/local/etc/apache24/httpd.conf`
-
-`sed -i '' 's/#LoadModule rewrite_module libexec\/apache24\/mod_rewrite.so/LoadModule rewrite_module libexec\/apache24\/mod_rewrite.so/g' /usr/local/etc/apache24/httpd.conf`
-
-Restart Apache so that the config changes will be picked up
-
-`service apache24 restart`
 
 Create the .htaccess file within the Apache data directory using "apache.wordpress.htaccess", then change ownership of the file to Apache
 
