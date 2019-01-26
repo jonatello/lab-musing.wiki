@@ -12,6 +12,10 @@ Use custom firewall script rules within "/etc/ipfw.rules"
 
 `sysrc firewall_script="/etc/ipfw.rules"`
 
+Enable firewall logging
+
+`sysrc firewall_logging="YES"`
+
 Start IPFW
 
 `service ipfw start`
