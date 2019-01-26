@@ -30,7 +30,7 @@ Configure directories for managing multiple sites without having to modify httpd
 
 `mkdir /usr/local/etc/apache24/sites-enabled`
 
-`echo "IncludeOptional etc/apache24/sites-enabled/*.conf" >> /usr/local/etc/apache24/httpd.conf` 
+`echo "IncludeOptional /usr/local/etc/apache24/sites-enabled/*.conf" >> /usr/local/etc/apache24/httpd.conf` 
 
 Finish building out a good example.conf for a site. Save SSL for seperate wiki like nginx/lets encyrpt.
 
