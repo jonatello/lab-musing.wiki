@@ -160,7 +160,7 @@ Create the .htaccess file within the Apache data directory using "apache.wordpre
 
 Install the Varnish package
 
-`pkg install varnish5`
+`pkg install varnish6`
 
 Reconfigure Apache to listen on port 8080
 
