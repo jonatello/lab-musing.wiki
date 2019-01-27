@@ -1,0 +1,37 @@
+Install certbot for Let's Encrypt autorenewal
+
+`pkg install py27-certbot`
+
+Request new certificate via webroot method (fill out with appropriate information when prompted)
+
+`certbot certonly --webroot -w /usr/local/www/apache24/data -d example.com -d www.example.com`
+
+Test renewal
+
+`certbot renew --dry-run`
+
+Set up cronjob for automatic renewal
+
+`crontab -e`
+
+`0 6 * * * certbot renew --quiet --post-hook "service apache24 restart"`
+
+Update Apache configuration, in this case we will assume a non-existing default configuration for "example.com". Make sure to update the ServerName, ServerAlias, ErrorLog, and CustomLog to the appropriate domain. Use the "famp.example.com"
+
+`vi /usr/local/etc/apache24/sites-available/example.com`
+
+Create a symlink for the new example.com site between sites-available and sites-enabled
+
+`ln -sf /usr/local/etc/apache24/sites-available/example.com /usr/local/etc/apache24/sites-enabled/example.com`
+
+Add the SSL module to Apache with the following config, use "famp.ssl.conf"
+
+`vi /usr/local/etc/apache24/modules.d/020_mod_ssl.conf`
+
+Configure the Apache config to load the ssl module by uncommenting the ssl_module line
+
+`sed -i '' 's/#LoadModule ssl_module libexec\/apache24\/mod_ssl.so/LoadModule ssl_module libexec\/apache24\/mod_ssl.so/g' /usr/local/etc/apache24/httpd.conf`
+
+Restart Apache
+
+`service apache24 restart`
