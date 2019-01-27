@@ -1,6 +1,6 @@
 Welcome to the lab-musing wiki!
 
-Most of these notes are related to my own experience with configuring FreeBSD jails for work and play
+These notes are related to my own experience with configuring FreeBSD jails for work and play
 
 Resources:
 * https://www.freebsd.org/doc/handbook/
