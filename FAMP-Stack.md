@@ -24,6 +24,28 @@ Configure the Apache config to load the rewrite_module and AllowOverride All wit
 
 `sed -i '' 's/#LoadModule rewrite_module libexec\/apache24\/mod_rewrite.so/LoadModule rewrite_module libexec\/apache24\/mod_rewrite.so/g' /usr/local/etc/apache24/httpd.conf`
 
+Configure gzip support within httpd.conf by setting the deflate_module to be loaded and appending the following lines. Additional configuration will be set within .htaccess
+
+`sed -i '' 's/#LoadModule deflate_module libexec\/apache24\/mod_deflate.so/LoadModule deflate_module libexec\/apache24\/mod_deflate.so/g' /usr/local/etc/apache24/httpd.conf`
+
+`echo "AddOutputFilterByType DEFLATE text/plain" >> /usr/local/etc/apache24/httpd.conf`
+
+`echo "AddOutputFilterByType DEFLATE text/html" >> /usr/local/etc/apache24/httpd.conf`
+
+`echo "AddOutputFilterByType DEFLATE text/xml" >> /usr/local/etc/apache24/httpd.conf`
+
+`echo "AddOutputFilterByType DEFLATE text/css" >> /usr/local/etc/apache24/httpd.conf`
+
+`echo "AddOutputFilterByType DEFLATE application/xml" >> /usr/local/etc/apache24/httpd.conf`
+
+`echo "AddOutputFilterByType DEFLATE application/xhtml+xml" >> /usr/local/etc/apache24/httpd.conf`
+
+`echo "AddOutputFilterByType DEFLATE application/rss+xml" >> /usr/local/etc/apache24/httpd.conf`
+
+`echo "AddOutputFilterByType DEFLATE application/javascript" >> /usr/local/etc/apache24/httpd.conf`
+
+`echo "AddOutputFilterByType DEFLATE application/x-javascript" >> /usr/local/etc/apache24/httpd.conf`
+
 Configure directories for managing multiple sites without having to modify httpd.conf, then configure Apache to include configurations from the sites-enabled directory
 
 `mkdir /usr/local/etc/apache24/sites-available`
