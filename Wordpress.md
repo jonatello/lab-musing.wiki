@@ -1,5 +1,9 @@
 Random troubleshooting notes for Wordpress
 
+## SSL Content
+
+If Wordpress is running on Apache behind an Nginx server for reverse SSL termination, it can sometimes cause some images/links to return as HTTP which browsers don't play nice with. There's a plugin that seems to work great to fix this, https://wordpress.org/plugins/ssl-insecure-content-fixer/. Install and Activate the plugin, then navigate to Settings > SSL Insecure Content and set "HTTPS detection to "HTTP_X_FOWARDED_PROTO".
+
 ## MySQL Notes
 
 To update the site and home URL directly via the database (can also be set via "define" parameter in wp-config.php) log into MySQL, and run the following commands to use the database (assuming it's called "example") and update the 2 options by their name
