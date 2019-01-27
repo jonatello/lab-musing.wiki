@@ -28,9 +28,11 @@ Add the SSL module to Apache with the following config, use "famp.ssl.conf"
 
 `vi /usr/local/etc/apache24/modules.d/020_mod_ssl.conf`
 
-Configure the Apache config to load the ssl module by uncommenting the ssl_module line
+Configure the Apache config to load the ssl module by uncommenting the ssl_module line as well as the socache_shmcb module
 
 `sed -i '' 's/#LoadModule ssl_module libexec\/apache24\/mod_ssl.so/LoadModule ssl_module libexec\/apache24\/mod_ssl.so/g' /usr/local/etc/apache24/httpd.conf`
+
+`sed -i '' 's/#LoadModule socache_shmcb_module libexec\/apache24\/mod_socache_shmcb.so/LoadModule socache_shmcb_module libexec\/apache24\/mod_socache_shmcb.so/g' /usr/local/etc/apache24/httpd.conf`
 
 Restart Apache
 
