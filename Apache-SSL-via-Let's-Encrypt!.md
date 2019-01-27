@@ -34,6 +34,14 @@ Configure the Apache config to load the ssl module by uncommenting the ssl_modul
 
 `sed -i '' 's/#LoadModule socache_shmcb_module libexec\/apache24\/mod_socache_shmcb.so/LoadModule socache_shmcb_module libexec\/apache24\/mod_socache_shmcb.so/g' /usr/local/etc/apache24/httpd.conf`
 
+Update the .htaccess file in order to rewrite HTTP requests to HTTPS by adding the following lines
+
+`RewriteEngine On`
+
+`RewriteCond %{HTTPS} off`
+
+`RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]`
+
 Restart Apache
 
 `service apache24 restart`
