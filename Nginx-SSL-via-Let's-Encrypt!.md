@@ -51,3 +51,7 @@ Set up cronjob for automatic renewal
 `crontab -E`
 
 `0 6 * * * certbot renew --quiet --post-hook "service nginx restart"`
+
+For added security and to abide by [RFC 6844](https://tools.ietf.org/html/rfc6844) add a CAA type record within the appropriate DNS zone file. It should look like this for "example.com"
+
+`example.com. CAA 128 issue "letsencrypt.org"`
