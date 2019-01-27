@@ -24,7 +24,7 @@ Create a symlink for the new example.com site between sites-available and sites-
 
 `ln -sf /usr/local/etc/apache24/sites-available/example.com /usr/local/etc/apache24/sites-enabled/example.com`
 
-Add the SSL module to Apache with the following config, use "famp.ssl.conf"
+Add the SSL module to Apache with the following config, use "famp.ssl.conf". The cipher list and strong settings are using the suggestions from here - https://cipherli.st/
 
 `vi /usr/local/etc/apache24/modules.d/020_mod_ssl.conf`
 
