@@ -16,17 +16,19 @@ Enable Nginx via rc.conf
 
 `sysrc nginx_enable=yes`
 
-Change directories to Nginx and make subdirectories
+Make subdirectories for sites-available and sites-enabled or easy management
 
-`cd /usr/local/etc/nginx`
+`mkdir /usr/local/etc/nginx/sites-enabled`
 
-`mkdir sites-enabled`
+`mkdir /usr/local/etc/nginx/sites-available`
 
-`mkdir sites-available`
+Generate strong Diffie-Hellman parameter file
 
-Create site configuration and fill with the appropriate configuration
+`openssl dhparam -out /usr/local/etc/nginx/dhparam.pem 4096`
 
-`touch sites-available/example.com`
+Create site configuration and fill with the appropriate configuration. The "famp.nginx.conf" is a good starting place. Replace example.com appropriately. "example" within the config refers to an upstream server already configured within the main nginx.conf file. The cipher list and strong settings are using the suggestions from here - https://cipherli.st/
+
+`touch /usr/local/etc/nginx/sites-available/example.com`
 
 Create symlink from sites-available to sites-enabled. This makes it very simple to manage many sites and enable/disable on the fly
 
