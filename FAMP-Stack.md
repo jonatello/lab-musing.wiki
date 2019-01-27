@@ -104,7 +104,7 @@ Install PHP 5.6 and the necessary extension packages
 
 Alternatively 7.2 seems to work well
 
-`pkg install mod_php72 php72-mysqli php72-xml php72-hash php72-gd php72-curl php72-tokenizer php72-zlib php72-zip php72-filter`
+`pkg install mod_php72 php72-mysqli php72-xml php72-hash php72-gd php72-curl php72-tokenizer php72-zlib php72-zip php72-filter php72-json`
 
 Copy the default production config to php.ini and set the timezone appropriately
 
