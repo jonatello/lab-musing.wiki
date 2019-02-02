@@ -6,7 +6,7 @@ Update the jail
 
 `pkg update && pkg upgrade`
 
-Install the OpenVAS package
+Install the OpenVAS 9 packages
 
 `pkg install openvas9`
 
@@ -26,7 +26,7 @@ Start Redis
 
 `service redis start`
 
-### Configure OpenVAS
+### Configure OpenVAS GSAD
 
 Run the OpenVAS Scanner daemon
 
@@ -47,6 +47,24 @@ Enable OpenVAS Scanner, OpenVAS Manager, and Greenbone Security Assistant Daemon
 `sysrc openvasmd_enable=yes`
 
 `sysrc gsad_enable=yes`
+
+Restart the OpenVAS Scanner
+
+`service openvassd restart`
+
+Restart the OpenVAS Manager
+
+`service openvasmd restart`
+
+`openvasmd --rebuild --progress`
+
+Start the OpenVAS web interface
+
+`service gsad start`
+
+Install print/texlive-texmf package for exporting reports to PDF
+
+`pkg install texlive-texmf`
 
 This is where I'm at right now. Currently the openvassd and gsad daemons are running but openvasmd is not...
 
