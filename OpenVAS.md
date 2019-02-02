@@ -48,10 +48,6 @@ Enable OpenVAS Scanner, OpenVAS Manager, and Greenbone Security Assistant Daemon
 
 `sysrc gsad_enable=yes`
 
-Restart the OpenVAS Scanner
-
-`service openvassd restart`
-
 Restart the OpenVAS Manager
 
 `service openvasmd restart`
