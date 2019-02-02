@@ -13,3 +13,5 @@ Enable Sonarr to start automatically
 Start the service
 
 `service sonarr start`
+
+By default Sonarr listens on port 8989
