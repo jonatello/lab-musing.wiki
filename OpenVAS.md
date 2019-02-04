@@ -62,12 +62,6 @@ Install print/texlive-texmf package for exporting reports to PDF
 
 `pkg install texlive-texmf`
 
-This is where I'm at right now. Currently the openvassd and gsad daemons are running but openvasmd is not...
-
-I noted this down for some reason, I don't remember why.
-
-`pkg install texlive-texmf`
-
 ### Usage
 
 Create a new user, in this case, jonatello
