@@ -12,13 +12,17 @@ Install PostgreSQL
 
 `pkg install postgresql95-server`
 
-Initialize the database, start the service, and set it to automatically start
+Set postgresql to automatically start, initialize the database, and start the service
+
+`sysrc postgresql_enable=yes`
+
+`mkdir /usr/local/pgsql/data`
+
+`chown pgsql /usr/local/pgsql/data`
 
 `service postgresql initdb`
 
 `service postgresql start`
-
-`sysrc postgresql_enable=yes`
 
 Create the postgresql "msf_user" user and "msf_database" database
 
@@ -30,7 +34,7 @@ Launch the Metasploit Framework Console and connect the database
 
 `msfconsole`
 
-`db_connect msf_user:<Password>@127.0.0.1:5432/msf_database`
+`db_connect msf_user@127.0.0.1:5432/msf_database`
 
 Verify the connection
 
