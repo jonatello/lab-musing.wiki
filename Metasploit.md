@@ -8,6 +8,34 @@ https://www.offensive-security.com/metasploit-unleashed/client-side-exploits/
 
 `pkg install metasploit`
 
+Install PostgreSQL
+
+`pkg install postgresql95-server`
+
+Initialize the database, start the service, and set it to automatically start
+
+`service postgresql initdb`
+
+`service postgresql start`
+
+`sysrc postgresql_enable=yes`
+
+Create the postgresql "msf_user" user and "msf_database" database
+
+`createuser msf_user -U pgsql -P`
+
+`createdb msf_database -U pgsql`
+
+Launch the Metasploit Framework Console and connect the database
+
+`msfconsole`
+
+`db_connect msf_user:<Password>@127.0.0.1:5432/msf_database`
+
+Verify the connection
+
+`db_status`
+
 ## Usage
 
 Most activity involves creating a payload via msfvenom and then establishing a listener via metasploit for the "victim" device to connect back to when they execute the payload (which includes the host/port to be used).
