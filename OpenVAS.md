@@ -1,4 +1,4 @@
-OpenVAS is an open source Vulnerability Assessment Scanner. I'm actually still running into this. For some reason I specified that an iocage jail using 11.1 and VNET networking was necessary.
+OpenVAS is an open source Vulnerability Assessment Scanner.
 
 ## Configuration:
 
