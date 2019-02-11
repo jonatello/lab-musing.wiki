@@ -97,3 +97,19 @@ Restart the OpenVAS Scanner, OpenVAS Manager, and Greenbone Security Assistant D
 `service openvasmd restart`
 
 `service gsad restart`
+
+### All scan tasks get stuck on "Requested" status
+
+Normally when this happens the openvasmd.log shows "Waiting for scanner to load NVT's"
+
+`tail /var/log/openvas/openvasmd.log`
+
+Verify redis is running and restart if not
+
+`service redis status`
+
+If the task is still stuck, run a rebuild
+
+`openvasmd --rebuild`
+
+This should now place all tasks into a status of "stopped"
