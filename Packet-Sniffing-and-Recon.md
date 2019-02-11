@@ -34,6 +34,8 @@ When done, bring the previous jobs to the foreground with "fg" and end them with
 
 ### SSLSTRIP
 
+https://moxie.org/software/sslstrip/
+
 Install the Package
 
 `pkg install py27-sslstrip`
