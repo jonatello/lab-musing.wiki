@@ -2,11 +2,35 @@ Packet sniffing tools, dsniff...stuff.
 
 ### Dsniff
 
+Dsniff comes with a set of tools that can be utilized to poison ARP tables, spoof DNS, and many other things. In this example we will spoof a victim's gateway with that of our own interface, this way we can proxy all the traffic ourselves
+
 Install the package
 
 `pkg install dsniff`
 
-Need to add an example using arpspoof/dnsspoof for MiTM situation...
+Enable kernel IP forwarding
+
+`sysctl -w net.inet.ip.forwarding=1`
+
+Run arpspoof on the attacker with the victim (10.1.1.99) and gateway (10.1.1.1) specified. This should update the arp entry for the gateway on the victim (verified via "arp -a")
+
+`arpspoof -t 10.1.1.99 10.1.1.1`
+
+You can suspend this task and have it resume in the background by using CTRL+Z and then "bg %1". It will still spam the console so it might be best to open a new console for the rest
+
+Run dnsspoof on the attacker to begin spoofing and impersonating hostnames (not specifying any will fake ALL hostnames). It's a good idea to be specific with the sites to impersonate and have a webserver up and ready to take the requests or it will be quite obvious to the victim something strange is going on.
+
+`dnsspoof`
+
+Again, you can suspend this task and have it resume in the background by using CTRL+Z and then "bg %2" (job # 2). Get your list of jobs via the "jobs" command
+
+Run dsniff to begin sniffing for plaintext passwords, they will be saved to ~/dsniff.log
+
+`dsniff -w dsniff.log`
+
+When done, bring the previous jobs to the foreground with "fg" and end them with CTRL+C. Don't forget to disable kernel IP forwarding
+
+`sysctl -w net.inet.ip.forwarding=0`
 
 ### Nmap
 
