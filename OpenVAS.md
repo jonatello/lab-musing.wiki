@@ -64,6 +64,10 @@ At this point I had to run "openvasmd" and then I was able to successfully start
 
 `openvasmd --rebuild --progress`
 
+Edit the listening port for the WebGUI within /usr/local/etc/rc.d/gsad from ': ${gsad_flags="--listen=127.0.0.1 --port=8080 --http-only"}' to non-local for external access
+
+`vi /usr/local/etc/rc.d/gsad`
+
 Start the OpenVAS web interface
 
 `service gsad start`
