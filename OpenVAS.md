@@ -28,6 +28,10 @@ Start Redis
 
 ### Configure OpenVAS GSAD
 
+Comment out '# : ${openvassd_flags="--listen=127.0.0.1"}' within the scanner daemon config (without this I was getting message of invalid flag)
+
+`vi /usr/local/etc/rc.d/openvassd`
+
 Run the OpenVAS Scanner daemon
 
 `openvassd`
@@ -49,6 +53,12 @@ Enable OpenVAS Scanner, OpenVAS Manager, and Greenbone Security Assistant Daemon
 `sysrc gsad_enable=yes`
 
 Restart the OpenVAS Manager
+
+`service openvasmd restart`
+
+At this point I had to run "openvasmd" and then I was able to successfully start it. Before that, the /var/log/openvas/openvasmd.log would fail when setting the GnuPG directory "lsc_crypt_new: can't continue w/o a gpgme context"
+
+`openvasmd`
 
 `service openvasmd restart`
 
