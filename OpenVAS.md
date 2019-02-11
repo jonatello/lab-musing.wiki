@@ -28,7 +28,7 @@ Start Redis
 
 ### Configure OpenVAS GSAD
 
-Comment out '# : ${openvassd_flags="--listen=127.0.0.1"}' within the scanner daemon config (without this I was getting message of invalid flag)
+Comment out ': ${openvassd_flags="--listen=127.0.0.1"}' within the scanner daemon config (without this I was getting message of invalid flag)
 
 `vi /usr/local/etc/rc.d/openvassd`
 
