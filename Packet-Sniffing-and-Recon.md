@@ -1,5 +1,13 @@
 Packet sniffing tools, dsniff...stuff.
 
+### Dsniff
+
+Install the package
+
+`pkg install dsniff`
+
+Need to add an example using arpspoof/dnsspoof for MiTM situation...
+
 ### Nmap
 
 Install the package
