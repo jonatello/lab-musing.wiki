@@ -84,6 +84,8 @@ Create a new user, in this case, jonatello
 
 `openvasmd --user=admin --new-password=%Password%`
 
+Log into the WebGUI via port 8080 by default
+
 ## Troubleshooting
 
 Rebuild the OpenVAS Manager
@@ -97,6 +99,10 @@ Restart the OpenVAS Scanner, OpenVAS Manager, and Greenbone Security Assistant D
 `service openvasmd restart`
 
 `service gsad restart`
+
+### All scans return no results
+
+Sometimes this can be caused due to the target not being detected as alive. To force a target to be considered alive no matter what configure it within Configuration > Targets. Either edit the existing target or create a new one, and within the "Alive Test" field set it to "Consider Alive".
 
 ### All scan tasks get stuck on "Requested" status
 
