@@ -34,7 +34,7 @@ Launch the Metasploit Framework Console and connect the database
 
 `msfconsole`
 
-`db_connect msf_user@127.0.0.1:5432/msf_database`
+`db_connect msf_user@localhost:5432/msf_database`
 
 Verify the connection
 
