@@ -1,4 +1,4 @@
-The Elastic Stack is generally composted of Elasticsearch, Logstash, and Kibana. This will all be for version 6.2.4 as of now.
+The Elastic Stack is composed of Elasticsearch, Logstash, and Kibana. This will all be for version 6.2.4 as of now.
 
 I did not originally create these logstash filters, they actually came from the pfSense forums - https://forum.pfsense.org/index.php?topic=120937.30
 
