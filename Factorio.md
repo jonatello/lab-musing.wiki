@@ -38,22 +38,6 @@ Install the CentOS 7 base set of packages
 
 `pkg install linux_base-c7`
 
-Build glibc-2.18 libraries (CentOS 7 comes with glibc-2.17 which is not compatible). You should actually skip these steps, they'll fail anyway.
-
-`wget http://ftp.gnu.org/gnu/glibc/glibc-2.18.tar.gz`
-
-`tar xvzf glibc-2.18.tar.gz`
-
-`cd glibc-2.18`
-
-`mkdir build`
-
-`cd build`
-
-`../configure --prefix='/opt/glibc-2.18'`
-
-Unfortunately this will fail due to glibc not being compatible with the FreeBSD platform.
-
 Install wget so we can download Factorio
 
 `pkg install wget`
@@ -78,7 +62,7 @@ Make a copy of the default server config file to be used
 
 `cp /opt/factorio/data/server-settings.example.json /opt/factorio/data/server-settings.json`
 
-Replace the token with your actual player token (replace "ReplaceMe")
+Replace the token with your actual player token (replace "ReplaceMe"). You might also want to modify the User, Name, Description, and other settings (they're well commented within the config)
 
 `sed -i '' 's/"token": ""/"token": "ReplaceMe"/g' /opt/factorio/data/server-settings.json`
 
