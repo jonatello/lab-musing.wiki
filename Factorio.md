@@ -100,6 +100,6 @@ Change to the factorio user and launch the server
 
 `su factorio`
 
-At this point you would want to copy your existing savefile up to /opt/factorio/saves/safefile.zip and you can then launch the server with the following
+At this point you would want to copy your existing savefile up to /opt/factorio/saves/safefile.zip and make sure you have a proper NAT firewall rule for 34197/UDP, you can then run the following to start the server
 
 `/opt/factorio/bin/x64/factorio --server-settings /opt/factorio/data/server-settings.json --start-server-load-latest /opt/factorio/saves/savefile.zip --port 34197`
