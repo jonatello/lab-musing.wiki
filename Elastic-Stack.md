@@ -20,9 +20,9 @@ Install the Elasticsearch package
 
 Configure fdescfs to be mounted
 
-`echo >> "fdesc	/dev/fd		fdescfs		rw	0	0"`
+`echo "fdesc	/dev/fd		fdescfs		rw	0	0" >> /etc/fstab`
 
-`echo >> "proc	/proc		procfs		rw	0	0"`
+`echo "proc	/proc		procfs		rw	0	0" >> /etc/fstab`
 
 Enable Elasticsearch via rc.conf
 
