@@ -18,17 +18,21 @@ Install the Elasticsearch package
 
 `pkg install elasticsearch6-6.4.2_1`
 
-Configure fdescfs to be mounted
+Configure fstab to mount fdescfs
 
 `echo "fdesc	/dev/fd		fdescfs		rw	0	0" >> /etc/fstab`
 
 `echo "proc	/proc		procfs		rw	0	0" >> /etc/fstab`
 
+You may need to configure memory locking
+
+`sysctl security.bsd.unprivileged_mlock=1`
+
 Enable Elasticsearch via rc.conf
 
 `sysrc elasticsearch_enable=yes`
 
-Configure Elasticsearch to use network host address 0.0.0.0 and network port 9200 (this will be non-clustered)
+Configure Elasticsearch to use network host address 0.0.0.0 and network port 9200 (this will be non-clustered). Enable cross-origin resource sharing and set it to allow from any origin.
 
 `sed -i '' 's/#network.host: 192.168.0.1/network.host: 0.0.0.0/g' /usr/local/etc/elasticsearch/elasticsearch.yml`
 
@@ -46,7 +50,7 @@ Start Elasticsearch
 
 Install the Logstash package
 
-`pkg install logstash6-6.2.4`
+`pkg install logstash6-6.4.2`
 
 Enable Logstash and enable logging to /var/log/logstash.log via rc.conf
 
@@ -56,15 +60,13 @@ Enable Logstash and enable logging to /var/log/logstash.log via rc.conf
 
 `sysrc logstash_log_file="/var/log/logstash.log"`
 
-Configure the Logstash filters within logstash.conf, at minimum we will want an input, filter, and output. In this case we will use "elastic.logstash.conf", one that I've put together (the pfSense specific filters came from https://forum.netgate.com/topic/107735/elk-pfsense-2-3-working).
+---Configure the Logstash filters within logstash.conf, at minimum we will want an input, filter, and ---output. In this case we will use "elastic.logstash.conf"
 
-`vi /usr/local/etc/logstash/logstash.conf`
+---`vi /usr/local/etc/logstash/logstash.conf`
 
-Create a directory to hold custom pattern definitions and then add pfsense2-4_pattern.conf using "elastic.logstash.pfsense.conf" and nginx_patters.conf using "elastic.logstash.nginx.conf"
+Create a directory to hold custom pattern definitions and then add nginx_patters.conf using "elastic.logstash.nginx.conf"
 
 `mkdir -p /usr/local/etc/logstash/patterns.d`
-
-`vi /usr/local/etc/logstash/patterns.d/pfsense2-4_pattern.conf`
 
 `vi /usr/local/etc/logstash/patterns.d/nginx_pattern.conf`
 
@@ -76,13 +78,13 @@ service logstash start
 
 Install the Kibana package
 
-`pkg install kibana6-6.2.4`
-
-We will stick to the defaults, but here's an explanation for /usr/local/etc/kibana/kibana.yml - https://www.elastic.co/guide/en/kibana/6.2/settings.html
+`pkg install kibana6-6.4.2`
 
 Enable Kibana
 
-`echo 'kibana_enable="YES"' >> /etc/rc.conf`
+`sysrc kibana_enable="yes"`
+
+Default configurations should be fine
 
 Start Kibana
 
