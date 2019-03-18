@@ -1,4 +1,4 @@
-The Elastic Stack is composed of Elasticsearch, Logstash, and Kibana. This will all be for version 6.2.4 as of now.
+The Elastic Stack is composed of Elasticsearch, Logstash, and Kibana. This is using version 6.4.2
 
 I did not originally create these logstash filters, they actually came from the pfSense forums - https://forum.pfsense.org/index.php?topic=120937.30
 
@@ -16,13 +16,19 @@ Update the jail
 
 Install the Elasticsearch package
 
-`pkg install elasticsearch6-6.2.4`
+`pkg install elasticsearch6-6.4.2_1`
+
+Configure fdescfs to be mounted
+
+`echo >> "fdesc	/dev/fd		fdescfs		rw	0	0"`
+
+`echo >> "proc	/proc		procfs		rw	0	0"`
 
 Enable Elasticsearch via rc.conf
 
 `sysrc elasticsearch_enable=yes`
 
-Configure Elasticsearch to use network host address 0.0.0.0 and network port 9200 (this will be non-clustered) an Cross-Origin Resource Sharing
+Configure Elasticsearch to use network host address 0.0.0.0 and network port 9200 (this will be non-clustered)
 
 `sed -i '' 's/#network.host: 192.168.0.1/network.host: 0.0.0.0/g' /usr/local/etc/elasticsearch/elasticsearch.yml`
 
