@@ -26,7 +26,7 @@ If this is a jail with iocage, you will need to mount procfs from the host (repl
 
 `iocage set mount_procfs=1 elastic`
 
-You may need to configure memory locking
+You may need to configure memory locking (again, if this is a jail, you would do this on the host)
 
 `sysctl security.bsd.unprivileged_mlock=1`
 
