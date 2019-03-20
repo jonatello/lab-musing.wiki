@@ -16,11 +16,15 @@ Install the Elasticsearch package
 
 `pkg install elasticsearch6-6.4.2_1`
 
-Configure fstab to mount fdescfs
+Configure fstab to mount fdescfs and procfs
 
 `echo "fdesc	/dev/fd		fdescfs		rw	0	0" >> /etc/fstab`
 
 `echo "proc	/proc		procfs		rw	0	0" >> /etc/fstab`
+
+If this is a jail with iocage, you will need to mount procfs from the host (replace "elastic" with the jail name)
+
+`iocage set mount_procfs=1 elastic`
 
 You may need to configure memory locking
 
