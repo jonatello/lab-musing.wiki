@@ -10,11 +10,15 @@ Update the jail
 
 `pkg update && pkg upgrade`
 
-### Configure Elasticsearch
+### Configure ElasticSearch
 
-Install the Elasticsearch package
+Install the ElasticSearch package
 
 `pkg install elasticsearch6-6.4.2_1`
+
+Install cURL which will be useful for interfacing with ElasticSearch
+
+`pkg install curl`
 
 Configure fstab to mount fdescfs and procfs
 
