@@ -128,6 +128,26 @@ Start Nginx
 
 `service nginx start`
 
+### Configure IPFW
+
+Enable IPFW
+
+`sysrc firewall_enable=yes`
+
+Enable firewall logging
+
+`sysrc firewall_logging=yes`
+
+Use custom firewall script rules within "/etc/ipfw.rules"
+
+`sysrc firewall_script="/etc/ipfw.rules"`
+
+Create the /etc/ipfw.rules file with the appropriate rules using 
+
+Start IPFW
+
+`service ipfw start`
+
 ## Usage
 
 All endpoint devices will need to be configured in order to send their logs to the Elastic Stack. Most network devices have a syslog feature built in. Some endpoints can take advantage of Filebeat. There's a lot of other methods to get this done as well, mostly using Logstash plugins - https://www.elastic.co/guide/en/logstash/6.4/input-plugins.html.
