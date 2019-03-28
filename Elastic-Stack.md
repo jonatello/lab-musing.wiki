@@ -48,9 +48,33 @@ Configure Elasticsearch to use network host address 0.0.0.0 and network port 920
 
 `echo 'http.cors.enabled: true' >> /usr/local/etc/elasticsearch/elasticsearch.yml`
 
+### Single node tweaks
+
+These steps are for configuring ElasticSearch as a single node rather than a cluster. First, configure ElasticSearch to run as a standalone master node within /usr/local/etc/elasticsearch/elasticsearch.yml:
+
+`echo "node.master: true" >> /usr/local/etc/elasticsearch/elasticsearch.yml`
+
+Within the same config, set our node to not swap memory:
+
+`sed -i '' 's/#bootstrap.memory_lock: true/bootstrap.memory_lock: true/g' /usr/local/etc/elasticsearch/elasticsearch.yml`
+
+Configure the heap size to be ~50% of available memory via /etc/elasticsearch/jvm.options (4GB in this example)
+
+`sed -i '' 's/-Xms1g/-Xms4g/g' /usr/local/etc/elasticsearch/jvm.options`
+
+`sed -i '' 's/-Xmx1g/-Xmx4g/g' /usr/local/etc/elasticsearch/jvm.options`
+
 Start Elasticsearch
 
 `service elasticsearch start`
+
+This can be verified with the following command, making sure it returns "true"
+
+`curl "localhost:9200/_nodes?filter_path=**.mlockall"`
+
+Heap size can be verified with the following command, making sure it returns "true"
+
+`curl "localhost:9200/_cat/nodes?h=heap.max"`
 
 ### Configure Logstash
 
