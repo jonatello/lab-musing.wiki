@@ -182,9 +182,21 @@ All endpoint devices will need to be configured in order to send their logs to t
 
 ### Elasticsearch
 
-Upload a template from a json file to be used with an index (filebeat)
+Upload a template from a json file to be used with an index (filebeat, which can be copied from ~/farmalytics/farmalytics.template.json). In this case the template is modified to set the number of shards to 1 and number of replicas to 0 (as we are using a single node setup with ElasticSearch)
 
-`curl -XPUT 'http://localhost:9200/_template/filebeat?pretty' -d@filebeat-index-template.json`
+`curl -XPUT 'http://localhost:9200/_template/filebeat' -H 'Content-Type: application/json' -d@ '~/farmalytics/farmalytics.template.json'`
+
+Verify the template has been uploaded
+
+`curl  localhost:9200/_cat/templates`
+
+To reindex, delete the existing indices
+
+`curl -XDELETE 'localhost:9200/farmalytics-*'`
+
+Give it some time for documents to be written, then verify the number of shards/replicas is 1/0
+
+`curl localhost:9200/_cat/indices`
 
 ### Kibana
 
