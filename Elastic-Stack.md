@@ -54,7 +54,7 @@ These steps are for configuring ElasticSearch as a single node rather than a clu
 
 `echo "node.master: true" >> /usr/local/etc/elasticsearch/elasticsearch.yml`
 
-Within the same config, set our node to not swap memory:
+Within the same config, it's possible to set our node to not swap memory:
 
 `sed -i '' 's/#bootstrap.memory_lock: true/bootstrap.memory_lock: true/g' /usr/local/etc/elasticsearch/elasticsearch.yml`
 
@@ -68,7 +68,7 @@ Start Elasticsearch
 
 `service elasticsearch start`
 
-This can be verified with the following command, making sure it returns "true"
+Memory locking can be verified with the following command, making sure it returns "true"
 
 `curl "localhost:9200/_nodes?filter_path=**.mlockall"`
 
