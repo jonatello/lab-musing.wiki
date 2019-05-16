@@ -42,7 +42,7 @@ Multiple CPU threads can be designated
 
 You can specify a different wordlist to use than the one John the Ripper ships with
 
-`john wallet.hash wallet.hash --wordlist=/root/wordlist.txt`
+`john wallet.hash --wordlist=/root/wordlist.txt`
 
 You can resume stored sessions of John the Ripper
 
