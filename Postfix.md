@@ -6,9 +6,9 @@ A good guide to reference is https://www.freebsddiary.org/postfix.php
 
 The first thing necessary is to configure DNS properly. Ideally, we have three DNS records to configure:
 
-* A record pointing to the public IP
+* An A record pointing to the public IP
 * MX record(s) telling other mail servers where to deliver messages
-* Reverse record (PTR) pointing the IP to the domain
+* Reverse record (PTR) pointing the IP to the domain name
 
 ## Configure
 
