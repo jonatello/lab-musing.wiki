@@ -2,7 +2,7 @@ This guide is for configuring Postfix, a Message Transport Agent (MTA), to send 
 
 A good guide to reference is https://www.freebsddiary.org/postfix.php
 
-# DNS
+## DNS
 
 The first thing necessary is to configure DNS properly. Ideally, we have three DNS records to configure:
 
@@ -10,7 +10,7 @@ The first thing necessary is to configure DNS properly. Ideally, we have three D
 * MX record(s) telling other mail servers where to deliver messages
 * Reverse record (PTR) pointing the IP to the domain
 
-# Configure
+## Configure
 
 Install Postfix via pkg
 
