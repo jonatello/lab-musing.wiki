@@ -140,7 +140,7 @@ Generate the shellcode into raw C
 
 Cat this file and note the "Payload size" value in bytes as well as "unsigned char buf[] =" value
 
-Create a new file to be used (we'll call it payload.txt) and fill with the content from template.metasploit and update the 'unsigned const char payload[] = ""' quotations with the previously noted payload, and the 'size_t size = 0' to the proper payload size in bytes
+Create a new file to be used (we'll call it payload.c) and fill with the content from template.metasploit and update the 'unsigned const char payload[] = ""' quotations with the previously noted payload, and the 'size_t size = 0' to the proper payload size in bytes
 
 From a Windows workstation, copy this file down locally
 
@@ -152,6 +152,6 @@ Open CMD prompt as admin and run the following (assuming we've moved the payload
 
 `cd C:\MinGW\bin`
 
-`gcc.exe c:\temp\payload.txt -o c:\temp\payload.exe`
+`gcc.exe c:\temp\payload.c -o c:\temp\payload.exe`
 
 This new payload.exe file can now be used with a handler and should avoid most AV detection.
