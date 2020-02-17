@@ -118,7 +118,17 @@ Default configurations should be fine
 
 Start Kibana
 
-`service kibana start`
+`service kibana start
+
+### Configure Beats dashboards
+
+To get all the Beats dashboards into Kibana it's easiest to install it locally
+
+`pkg install beats-6.4.2`
+
+To install a specific dashboard, such as for Metricbeat
+
+`metricbeat setup --dashboards`
 
 ### Configure Nginx
 
