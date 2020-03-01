@@ -13,3 +13,5 @@ The default username is rancher, the password will be what was specified in the 
 Download and install the Rancher container
 
 `sudo docker run -d --restart=unless-stopped -p 8080:8080 rancher/server`
+
+Give it time to start all of the services and then attempt to browse to the container IP at port 8080
