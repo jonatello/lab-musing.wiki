@@ -15,3 +15,5 @@ Download and install the Rancher container
 `sudo docker run -d --restart=unless-stopped -p 8080:8080 rancher/server`
 
 Give it time to start all of the services and then attempt to browse to the container IP at port 8080
+
+Once it loads, click "Add a host" from the top and add the VM by selecting "This site's address" and save. Follow the steps and run the "sudo docker run" command within the VM's shell.
